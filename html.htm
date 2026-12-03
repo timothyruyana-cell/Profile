@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timothy Hansel Y. Ruyana | Personal Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --navy: #0b1f3a;
+            --navy-light: #16375c;
+            --navy-dark: #071629;
+            --gold: #c6a96b;
+            --gold-muted: #a2844d;
+            --white: #ffffff;
+            --gray: #f3f5f8;
+            --border: #d9dee7;
+            --text: #344256;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--white);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        /* NAVIGATION */
+        header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(198, 169, 107, 0.25);
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 26px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 88vh;
+            background: linear-gradient(
+                120deg,
+                rgba(11, 31, 58, 0.98),
+                rgba(22, 55, 92, 0.93)
+            );
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            padding: 80px 12%;
+        }
+
+        .hero-content {
+            max-width: 680px;
+            flex: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 56px);
+            line-height: 1.18;
+            margin: 15px 0 22px;
+            font-weight: 700;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 17px;
+            max-width: 580px;
+            color: #d6deea;
+            margin-bottom: 34px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3.5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 30px;
+            background: var(--gold);
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: 1px solid var(--gold);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        /* HERO PORTRAIT */
+        .photo-container {
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .photo-container::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            right: -14px;
+            bottom: -14px;
+            border: 2px solid var(--gold);
+            z-index: 0;
+        }
+
+        .profile-photo {
+            position: relative;
+            z-index: 1;
+            width: 310px;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+            background: var(--navy-light);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        /* GENERAL SECTIONS */
+        section {
+            padding: 90px 12%;
+        }
+
+        .section-heading {
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 32px;
+            margin-top: 6px;
+        }
+
+        .section-heading p {
+            color: var(--text-muted);
+            max-width: 650px;
+            font-size: 15px;
+        }
+
+        .gold-line {
+            width: 55px;
+            height: 3px;
+            background: var(--gold);
+            margin: 16px 0;
+        }
+
+        /* ABOUT */
+        .about {
+            background: var(--gray);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .about-text p {
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 32px;
+            border-top: 4px solid var(--navy);
+            border-left: 4px solid var(--gold);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-card h3 {
+            color: var(--navy);
+            margin-bottom: 18px;
+            font-size: 20px;
+        }
+
+        .info-item {
+            padding: 11px 0;
+            border-bottom: 1px solid #e8ebef;
+            font-size: 14.5px;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item strong {
+            color: var(--navy);
+            display: inline-block;
+            min-width: 145px;
+        }
+
+        /* EDUCATION */
+        .education {
+            background: var(--white);
+        }
+
+        .education-card {
+            padding: 34px;
+            border-left: 4px solid var(--gold);
+            background: var(--gray);
+            max-width: 780px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+        }
+
+        .education-card h3 {
+            color: var(--navy);
+            font-size: 22px;
+            margin: 6px 0;
+        }
+
+        .education-card .year {
+            color: var(--gold-muted);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .education-card .edu-meta {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            margin-top: 4px;
+        }
+
+        /* SKILLS */
+        .skills {
+            background: var(--gray);
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--white);
+            padding: 30px;
+            border-bottom: 3px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(11, 31, 58, 0.09);
+        }
+
+        .skill-card h3 {
+            color: var(--navy);
+            margin-bottom: 10px;
+            font-size: 19px;
+        }
+
+        .skill-card p {
+            font-size: 14.5px;
+        }
+
+        .skill-number {
+            color: var(--gold);
+            font-family: Georgia, serif;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        /* ASPIRATIONS */
+        .aspirations {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .aspirations h2 {
+            color: var(--white);
+        }
+
+        .aspirations-body {
+            max-width: 820px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .aspirations p {
+            color: #d6deea;
+            font-size: 16px;
+        }
+
+        .aspiration-highlight {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: var(--gray);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 45px;
+        }
+
+        .contact-details {
+            background: var(--navy);
+            color: var(--white);
+            padding: 40px;
+            border-top: 4px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .contact-details h3 {
+            color: var(--gold);
+            margin-bottom: 24px;
+            font-size: 22px;
+        }
+
+        .contact-details p {
+            margin-bottom: 20px;
+            color: #d6deea;
+            font-size: 15px;
+        }
+
+        .contact-details strong {
+            color: var(--white);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .contact-details a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .contact-details a:hover {
+            opacity: 0.85;
+            text-decoration: underline;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .copy-btn {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid rgba(198, 169, 107, 0.5);
+            padding: 4px 10px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .copy-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        /* SOCIAL & DIGITAL PROFILES */
+        .social-section {
+            margin-top: 10px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(198, 169, 107, 0.25);
+        }
+
+        .social-section-title {
+            color: var(--white);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(198, 169, 107, 0.25);
+            color: var(--white) !important;
+            text-decoration: none !important;
+            font-size: 14px;
+            transition: all 0.25s ease;
+        }
+
+        .social-link svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .social-link span.handle {
+            color: var(--gold);
+            margin-left: auto;
+            font-size: 12.5px;
+        }
+
+        .social-link:hover {
+            background: rgba(198, 169, 107, 0.14);
+            border-color: var(--gold);
+            transform: translateX(4px);
+        }
+
+        /* CONTACT FORM */
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-form h3 {
+            color: var(--navy);
+            margin-bottom: 22px;
+            font-size: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            background: #fcfcfd;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--gold);
+            background: var(--white);
+        }
+
+        textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--navy);
+            color: var(--white);
+            padding: 14px 28px;
+            border: 1px solid var(--navy);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--navy-light);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 14px 16px;
+            font-size: 13.5px;
+            border-left: 4px solid var(--gold);
+            background: var(--gray);
+            color: var(--navy);
+            display: none;
+        }
+
+        .form-status.error {
+            border-left-color: #b91c1c;
+            background: #fef2f2;
+            color: #7f1d1d;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--navy-dark);
+            color: #b7c2d1;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 13px;
+            border-top: 1px solid rgba(198, 169, 107, 0.2);
+        }
+
+        footer p {
+            margin: 4px 0;
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 960px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 70px 8%;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .profile-photo {
+                width: 260px;
+                height: 320px;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 12px;
+            }
+
+            .skill-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .skill-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-item strong {
+                display: block;
+                margin-bottom: 2px;
+            }
+
+            .social-link span.handle {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="logo">TIMOTHY <span>RUYANA</span></div>
+
+        <nav id="navbar">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#aspirations">Aspirations</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="eyebrow">Personal Portfolio</div>
+
+            <h1>Hello, I am <span>Timothy Hansel Y. Ruyana.</span></h1>
+
+            <p>
+                Welcome to my personal portfolio. This website provides an
+                overview of my background, academic journey, interests,
+                capabilities, and aspirations for the future.
+            </p>
+
+            <a href="#about" class="btn">Discover More</a>
+        </div>
+
+        <div class="photo-container">
+            <img
+                src="timothy.jpg"
+                alt="Formal portrait of Timothy Hansel Y. Ruyana"
+                class="profile-photo"
+            >
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="section-heading">
+            <div class="eyebrow">Introduction</div>
+            <h2>About Me</h2>
+            <div class="gold-line"></div>
+            <p>A brief overview of my personal background and interests.</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <p>
+                    I am a senior high school student with an interest in
+                    science, technology, and continuous learning. I consider
+                    myself a curious and organized individual who values
+                    knowledge, discipline, and personal growth.
+                </p>
+
+                <p>
+                    Beyond academics, I enjoy music, reading, and discovering
+                    new ideas. These interests allow me to develop creativity,
+                    broaden my perspective, and appreciate different forms of
+                    knowledge and expression.
+                </p>
+
+                <p>
+                    I believe that education is not limited to the classroom.
+                    Every experience provides an opportunity to learn, improve,
+                    and prepare for the responsibilities of the future.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Personal Information</h3>
+
+                <div class="info-item">
+                    <strong>Full Name:</strong> Timothy Hansel Y. Ruyana
+                </div>
+
+                <div class="info-item">
+                    <strong>Institution:</strong> Saint Michael College, Cantilan, Incorporated
+                </div>
+
+                <div class="info-item">
+                    <strong>Academic Strand:</strong> STEM
+                </div>
+
+                <div class="info-item">
+                    <strong>Current Level:</strong> Senior High School
+                </div>
+
+                <div class="info-item">
+                    <strong>Nationality:</strong> Filipino
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="education" id="education">
+        <div class="section-heading">
+            <div class="eyebrow">Academic Background</div>
+            <h2>Education</h2>
+            <div class="gold-line"></div>
+            <p>
+                My academic background and the educational experiences that
+                continue to shape my development.
+            </p>
+        </div>
+
+        <div class="education-card">
+            <div class="year">Current Education</div>
+            <h3>Saint Michael College, Cantilan, Incorporated</h3>
+            <p><strong>Senior High School</strong> — Science, Technology, Engineering, and Mathematics (STEM) Strand</p>
+            <p class="edu-meta">Expected Graduation: 2027</p>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills" id="skills">
+        <div class="section-heading">
+            <div class="eyebrow">Personal Development</div>
+            <h2>Skills and Interests</h2>
+            <div class="gold-line"></div>
+            <p>
+                Areas of interest and personal capabilities that contribute to
+                my academic and individual development.
+            </p>
+        </div>
+
+        <div class="skill-grid">
+            <div class="skill-card">
+                <div class="skill-number">01</div>
+                <h3>Scientific Curiosity</h3>
+                <p>
+                    An interest in scientific concepts, experimentation,
+                    research, and understanding how things work.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-number">02</div>
+                <h3>Organization</h3>
+                <p>
+                    Maintaining an organized approach to responsibilities,
+                    academic work, and personal commitments.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-number">03</div>
+                <h3>Music</h3>
+                <p>
+                    An appreciation for music and an interest in musical
+                    instruments and musical arrangements.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-number">04</div>
+                <h3>Research</h3>
+                <p>
+                    Exploring information, analyzing ideas, and developing a
+                    deeper understanding of various subjects.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-number">05</div>
+                <h3>Reading</h3>
+                <p>
+                    Developing knowledge and expanding perspectives through
+                    reading and independent learning.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-number">06</div>
+                <h3>Continuous Learning</h3>
+                <p>
+                    Demonstrating willingness to acquire new knowledge,
+                    develop abilities, and improve through experience.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ASPIRATIONS -->
+    <section class="aspirations" id="aspirations">
+        <div class="section-heading">
+            <div class="eyebrow">Looking Ahead</div>
+            <h2>Career Aspirations</h2>
+            <div class="gold-line"></div>
+        </div>
+
+        <div class="aspirations-body">
+            <p>
+                One of my primary aspirations is to pursue a career in
+                <span class="aspiration-highlight">Biomedical Engineering</span>.
+                I am particularly interested in the intersection of engineering,
+                medicine, and technology, especially how scientific innovations
+                can contribute to the advancement of healthcare.
+            </p>
+
+            <p>
+                I hope to develop the necessary knowledge, technical abilities,
+                and professional values to contribute meaningfully to this field.
+                Through dedication, education, and continuous improvement, I aim
+                to turn this aspiration into a meaningful profession.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="section-heading">
+            <div class="eyebrow">Correspondence</div>
+            <h2>Get in Touch</h2>
+            <div class="gold-line"></div>
+            <p>
+                For academic inquiries, professional correspondence,
+                collaborations, or other formal concerns, please feel free to
+                reach me through the contact channels below.
+            </p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-details">
+                <div>
+                    <h3>Contact Information</h3>
+
+                    <p>
+                        <strong>Email Address</strong>
+                        <span class="email-row">
+                            <a href="mailto:timothy.ruyana@email.com" id="email-address">
+                                timothy.ruyana@email.com
+                            </a>
+                            <button type="button" class="copy-btn" id="copy-email-btn" onclick="copyEmailAddress()">
+                                Copy
+                            </button>
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong>Location</strong><br>
+                        Cantilan, Surigao del Sur, Philippines
+                    </p>
+
+                    <p>
+                        <strong>Professional Correspondence</strong><br>
+                        I welcome appropriate inquiries regarding academic matters,
+                        educational opportunities, and professional engagements.
+                    </p>
+                </div>
+
+                <!-- DIGITAL & SOCIAL PROFILES -->
+                <div class="social-section">
+                    <span class="social-section-title">Digital &amp; Social Profiles</span>
+
+                    <div class="social-links">
+                        <a href="https://github.com/timothyruyana-cell" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                            </svg>
+                            <span>GitHub</span>
+                            <span class="handle">@timothyruyana</span>
+                        </a>
+
+                        <a href="https://www.facebook.com/ruyana.timothy/" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                            </svg>
+                            <span>Facebook</span>
+                            <span class="handle">Timothy Hansel Yubokmee Ruyana</span>
+                        </a>
+
+                        <a href="https://www.instagram.com/tmthy_yr/" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                            <span>Instagram</span>
+                            <span class="handle">@tmthy_yr</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Send an Inquiry</h3>
+
+                <form id="correspondence-form" novalidate>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="Name"
+                               placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="Email"
+                               placeholder="Enter your email address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="Subject"
+                               placeholder="Purpose of correspondence" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="Message"
+                                  placeholder="Write your formal message here..."
+                                  required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Correspondence</button>
+
+                    <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© <span id="current-year">2026</span> <span>Timothy Hansel Y. Ruyana</span>. All Rights Reserved.</p>
+        <p>Personal Portfolio | Professional Profile</p>
+    </footer>
+
+    <!-- JAVASCRIPT FUNCTIONALITY -->
+    <script>
+        // 1. Automatically keep footer copyright year current
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 2. Copy email address to clipboard with visual feedback
+        function copyEmailAddress() {
+            const emailText = document.getElementById('email-address').textContent.trim();
+            const copyBtn = document.getElementById('copy-email-btn');
+
+            navigator.clipboard.writeText(emailText).then(() => {
+                copyBtn.textContent = 'Copied';
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copy';
+                }, 2200);
+            }).catch(() => {
+                copyBtn.textContent = 'Failed';
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copy';
+                }, 2200);
+            });
+        }
+
+        // 3. Formal Correspondence Form Validation & Mailto Composer
+        const correspondenceForm = document.getElementById('correspondence-form');
+        const formStatus = document.getElementById('form-status');
+
+        correspondenceForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const recipient = document.getElementById('email-address').textContent.trim();
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!name || !email || !subject || !message) {
+                showStatus('Please complete all required fields before submitting your correspondence.', true);
+                return;
+            }
+
+            if (!emailPattern.test(email)) {
+                showStatus('Please provide a valid email address for return correspondence.', true);
+                return;
+            }
+
+            const formattedBody =
+                `Sender Name: ${name}\n` +
+                `Sender Email: ${email}\n\n` +
+                `${message}`;
+
+            const mailtoLink =
+                `mailto:${encodeURIComponent(recipient)}` +
+                `?subject=${encodeURIComponent('[Portfolio Inquiry] ' + subject)}` +
+                `&body=${encodeURIComponent(formattedBody)}`;
+
+            showStatus(
+                `Thank you, ${name}. Your inquiry regarding "${subject}" has been prepared. Opening your email client to complete dispatch.`,
+                false
+            );
+
+            window.location.href = mailtoLink;
+            correspondenceForm.reset();
+        });
+
+        function showStatus(text, isError) {
+            formStatus.textContent = text;
+            formStatus.className = isError ? 'form-status error' : 'form-status';
+            formStatus.style.display = 'block';
+        }
+
+        // 4. Scroll-Spy: Highlight active navigation link based on scroll position
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('#navbar a');
+
+        window.addEventListener('scroll', () => {
+            let currentSectionId = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 140;
+                if (window.scrollY >= sectionTop) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
